@@ -14,10 +14,8 @@ import com.magiii.televipnext.language.Keys;
 import com.magiii.televipnext.language.Translator;
 import com.magiii.televipnext.settings.ui.GlassDialog;
 import com.magiii.televipnext.settings.ui.SettingsActivity;
-import com.magiii.televipnext.settings.ui.UpdateBanner;
 import com.magiii.televipnext.logging.Logger;
 import com.magiii.televipnext.ui.RestartTrampolineActivity;
-import com.magiii.televipnext.updater.UpdateManager;
 import com.magiii.televipnext.utils.Utils;
 import com.magiii.televipnext.virtuals.messenger.browser.Browser;
 import com.magiii.televipnext.virtuals.ui.LaunchActivity;
@@ -142,8 +140,6 @@ public class SettingsController {
             ));
 
             show(settingsView);
-            UpdateManager.onTeleVipOpened(act);
-            UpdateBanner.bringToFrontIfShown(act);
             Logger.w("SettingsController.openView() displayed TeleVip Settings");
         } catch (Throwable e) {
             Logger.e(e);
@@ -155,7 +151,7 @@ public class SettingsController {
             if (!ConfigPreferences.getBoolean("JTV")) {
                 new GlassDialog.Builder(getContext())
                         .setShowBrandEmblem(true)
-                        .setTitle("TeleVip Next")
+                        .setTitle("TelecomVIP")
                         .setMessage(Translator.get(Keys.JoinTeleVip))
                         .setPositiveButton(Translator.get(Keys.Join), () -> {
                             Context ctx = getContext();

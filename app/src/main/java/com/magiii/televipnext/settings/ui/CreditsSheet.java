@@ -232,7 +232,7 @@ public final class CreditsSheet {
 
             LinearLayout content = scaffold.content;
             JSONObject json = loadCreditsData();
-            String appName = json.optString("name", "TeleVip Next");
+            String appName = json.optString("name", "TelecomVIP");
             String tagline = resolveLocalized(json, "taglineKey", "tagline", Translator.get(Keys.CreditsTagline));
 
             // 3a. Compact Identity & Client Environment Card
@@ -1312,7 +1312,7 @@ public final class CreditsSheet {
         if (obj != null) return obj;
         try {
             return new JSONObject(
-                    "{\"name\":\"TeleVip Next\",\"taglineKey\":\"CreditsTagline\",\"sections\":[{\"titleKey\":\"CreditsLinks\",\"icon\":\"telegram\",\"badgeColor\":\"#28A8EA\",\"items\":[{\"nameKey\":\"DeveloperChannel\",\"handle\":\"@televipnext\",\"roleKey\":\"CreditsChannelRole\",\"icon\":\"telegram\",\"avatarBg\":\"#28A8EA\",\"url\":\"https://t.me/televipnext\"},{\"nameKey\":\"CreditsSourceCode\",\"handle\":\"GitHub\",\"roleKey\":\"CreditsSourceCodeRole\",\"icon\":\"code\",\"avatarBg\":\"#34C759\",\"url\":\"https://github.com/doandat943/TeleVip-Next-LSPosed\"}]}],\"contributorMeta\":{\"mustafa1dev\":{\"roleKey\":\"CreditsOriginalAuthorRole\"},\"doandat943\":{\"roleKey\":\"CreditsMaintainerRole\"},\"ronaldiputra09\":{\"lang\":\"id\"}},\"specialThanks\":[{\"name\":\"Crowdboy Web\",\"roleKey\":\"CreditsHelper\",\"avatarBg\":\"#0EA5E9\"}]}");
+                    "{\"name\":\"TelecomVIP\",\"taglineKey\":\"CreditsTagline\",\"sections\":[{\"titleKey\":\"CreditsLinks\",\"icon\":\"telegram\",\"badgeColor\":\"#28A8EA\",\"items\":[{\"nameKey\":\"DeveloperChannel\",\"handle\":\"@televipnext\",\"roleKey\":\"CreditsChannelRole\",\"icon\":\"telegram\",\"avatarBg\":\"#28A8EA\",\"url\":\"https://t.me/televipnext\"},{\"nameKey\":\"CreditsSourceCode\",\"handle\":\"GitHub\",\"roleKey\":\"CreditsSourceCodeRole\",\"icon\":\"code\",\"avatarBg\":\"#34C759\",\"url\":\"https://github.com/doandat943/TeleVip-Next-LSPosed\"}]}],\"contributorMeta\":{\"mustafa1dev\":{\"roleKey\":\"CreditsOriginalAuthorRole\"},\"doandat943\":{\"roleKey\":\"CreditsMaintainerRole\"},\"ronaldiputra09\":{\"lang\":\"id\"}},\"specialThanks\":[{\"name\":\"Crowdboy Web\",\"roleKey\":\"CreditsHelper\",\"avatarBg\":\"#0EA5E9\"}]}");
         } catch (Throwable ignored) {
             return new JSONObject();
         }

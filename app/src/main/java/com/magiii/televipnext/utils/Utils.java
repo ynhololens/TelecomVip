@@ -15,7 +15,7 @@ public class Utils {
     public static String modulePath = null;
     public static String sourceDir = null;
     public static ClassLoader classLoader = null;
-    public static final String issue = "Your Telegram client may be an incompatible version with TeleVip Next. Please download the latest version that is compatible with TeleVip Next.";
+    public static final String issue = "Your Telegram client may be an incompatible version with TelecomVIP. Please download the latest version that is compatible with TelecomVIP.";
 
     private static WeakReference<Activity> currentActivity;
 

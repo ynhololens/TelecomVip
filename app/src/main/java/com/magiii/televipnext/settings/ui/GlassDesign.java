@@ -1050,7 +1050,7 @@ public final class GlassDesign {
             Drawable fg = new VectorDrawable24(Color.WHITE, false) {
                 @Override
                 protected void draw24(Canvas c, Paint fill, Paint stroke) {
-                    // Stylized TeleVip Next ghost silhouette with eyes
+                    // Stylized TelecomVIP ghost silhouette with eyes
                     Path ghost = new Path();
                     ghost.moveTo(5.6f, 19.6f);
                     ghost.lineTo(5.6f, 10.6f);

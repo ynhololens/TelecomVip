@@ -3,7 +3,7 @@ package com.magiii.televipnext.Configs;
 import java.util.Objects;
 
 /**
- * Immutable descriptor specifying how TeleVip Next can read and update
+ * Immutable descriptor specifying how TelecomVIP can read and update
  * a client's native boolean setting counterpart (in-memory cache + disk).
  */
 public final class NativeConfigBinding {

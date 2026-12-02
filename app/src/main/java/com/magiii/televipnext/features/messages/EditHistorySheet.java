@@ -51,7 +51,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * Edits History bottom sheet styled to match TeleVip Next Settings
+ * Edits History bottom sheet styled to match TelecomVIP Settings
  * using shared {@link GlassDesign} surfaces, segmented tabs, icon badges, and line+word diff.
  */
 final class EditHistorySheet {

@@ -136,7 +136,7 @@ public class UpdateInstallerActivity extends Activity {
         msgSignMismatch = nonEmptyOr(intent.getStringExtra(EXTRA_MSG_SIGN_MISMATCH),
                 "APK signature does not match this app");
         msgAllowUnknown = nonEmptyOr(intent.getStringExtra(EXTRA_MSG_ALLOW_UNKNOWN),
-                "Please allow installing updates from TeleVip Next");
+                "Please allow installing updates from TelecomVIP");
         msgDownloading = nonEmptyOr(intent.getStringExtra(EXTRA_MSG_DOWNLOADING),
                 "Downloading update...");
         msgFailed = nonEmptyOr(intent.getStringExtra(EXTRA_MSG_FAILED),

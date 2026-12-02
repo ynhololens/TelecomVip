@@ -7,7 +7,7 @@ import java.util.Objects;
 
 /**
  * Immutable descriptor encapsulating how to open a client's native settings screen
- * and locate/highlight the exact row corresponding to a TeleVip Next feature.
+ * and locate/highlight the exact row corresponding to a TelecomVIP feature.
  */
 public final class NativeFeatureTarget {
 

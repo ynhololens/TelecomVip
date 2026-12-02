@@ -86,7 +86,7 @@ public final class UpdateReleaseDialog {
                     ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
 
             final boolean[] installTriggered = {false};
-            String title = !TextUtils.isEmpty(tag) ? ("TeleVip Next " + tag) : "TeleVip Next";
+            String title = !TextUtils.isEmpty(tag) ? ("TelecomVIP " + tag) : "TelecomVIP";
 
             Dialog dialog = new GlassDialog.Builder(activity)
                     .setShowBrandEmblem(true)

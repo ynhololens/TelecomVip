@@ -46,7 +46,7 @@ public final class NativeFeatureRegistry {
 
     /**
      * Returns the NativeFeatureTarget if the given TeleVip feature key is natively built into the client,
-     * or null if TeleVip Next should keep the option enabled and hook-active.
+     * or null if TelecomVIP should keep the option enabled and hook-active.
      */
     public static NativeFeatureTarget resolve(ClientManager.Client client, String featureKey) {
         if (client == null || featureKey == null) return null;

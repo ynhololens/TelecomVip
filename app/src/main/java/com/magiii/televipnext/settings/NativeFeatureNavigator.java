@@ -55,7 +55,7 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Navigates from TeleVip Next settings directly into a client's native settings screen,
+ * Navigates from TelecomVIP settings directly into a client's native settings screen,
  * then scrolls to and highlights the exact target row using client-native helpers
  * with a universal 3-tier fallback.
  */

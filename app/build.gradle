@@ -5,11 +5,11 @@ android {
     compileSdk 36
 
     defaultConfig {
-        applicationId "com.magiii.televipnext"
+        applicationId "com.telecomvip.module"
         minSdk 27
         targetSdk 36
-        versionCode 17
-        versionName "1.3.5"
+        versionCode 999999
+        versionName "99.99.999"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {

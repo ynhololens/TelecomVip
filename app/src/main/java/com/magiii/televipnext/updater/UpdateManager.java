@@ -179,118 +179,26 @@ public final class UpdateManager {
     }
 
     public static void onTelegramResumed(Activity activity) {
-        if (activity == null) return;
-        if (checkPendingRestart(activity)) {
-            showRestartBanner(activity);
-            return;
-        }
-        if (currentState == State.READY_TO_INSTALL && latestRelease != null) {
-            if (!latestRelease.tag.equals(dismissedBannerTag)) {
-                showReadyBanner(activity, latestRelease);
-            }
-        }
-        if (!isAutoCheckEnabled()) return;
-        long now = SystemClock.elapsedRealtime();
-        if (now - lastAutoCheckMs >= RESUME_DEBOUNCE_MS) {
-            lastAutoCheckMs = now;
-            checkAndPreDownload(activity, false);
-        }
+        // TelecomVIP: update check disabled
     }
 
     public static void onTeleVipOpened(Activity activity) {
-        if (activity == null) return;
-        if (checkPendingRestart(activity)) {
-            showRestartBanner(activity);
-            UpdateBanner.bringToFrontIfShown(activity);
-            return;
-        }
-        if (currentState == State.READY_TO_INSTALL && latestRelease != null) {
-            dismissedBannerTag = null;
-            showReadyBanner(activity, latestRelease);
-            UpdateBanner.bringToFrontIfShown(activity);
-        }
-        if (!isAutoCheckEnabled()) return;
-        long now = SystemClock.elapsedRealtime();
-        if (now - lastAutoCheckMs >= TELEVIP_OPEN_DEBOUNCE_MS) {
-            lastAutoCheckMs = now;
-            checkAndPreDownload(activity, false);
-        }
+        // TelecomVIP: update check disabled
     }
 
     public static void onCheckRowClicked(Context context) {
-        Activity act = resolveActivity(context);
-        if (act == null) return;
-
-        if (checkPendingRestart(act) || currentState == State.INSTALLED_NEEDS_RESTART) {
-            RestartTrampolineActivity.restartHost(act);
-            return;
-        }
-        if (currentState == State.READY_TO_INSTALL && latestRelease != null) {
-            showReleaseDialog(act, latestRelease);
-            return;
-        }
-        checkManually(act);
+        // TelecomVIP: update check disabled
     }
 
     public static void checkManually(Activity activity) {
-        if (activity == null) return;
-        if (checkPendingRestart(activity) || currentState == State.INSTALLED_NEEDS_RESTART) {
-            showRestartBanner(activity);
-            RestartTrampolineActivity.restartHost(activity);
-            return;
-        }
-        if (checkRunning) {
-            String msg = currentState == State.DOWNLOADING
-                    ? Translator.get(Keys.UpdateDownloading)
-                    : Translator.get(Keys.UpdateChecking);
-            Toast.makeText(activity, msg, Toast.LENGTH_SHORT).show();
-            return;
-        }
-        lastAutoCheckMs = SystemClock.elapsedRealtime();
-        checkAndPreDownload(activity, true);
+        // TelecomVIP: update check disabled
     }
 
     public static void launchInstall(Activity activity) {
-        if (activity == null || latestRelease == null) return;
-        try {
-            ReleaseInfo info = latestRelease;
-            Intent intent = new Intent()
-                    .setClassName(MODULE_PACKAGE, UpdateInstallerActivity.class.getName())
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                    .putExtra(UpdateInstallerActivity.EXTRA_VERSION, info.tag)
-                    .putExtra(UpdateInstallerActivity.EXTRA_DOWNLOAD_URL, info.apkUrl)
-                    .putExtra(UpdateInstallerActivity.EXTRA_MSG_SIGN_MISMATCH,
-                            Translator.get(Keys.UpdateSignatureMismatch))
-                    .putExtra(UpdateInstallerActivity.EXTRA_MSG_ALLOW_UNKNOWN,
-                            Translator.get(Keys.UpdateAllowUnknownSources))
-                    .putExtra(UpdateInstallerActivity.EXTRA_MSG_DOWNLOADING,
-                            Translator.get(Keys.UpdateDownloading))
-                    .putExtra(UpdateInstallerActivity.EXTRA_MSG_FAILED,
-                            Translator.get(Keys.UpdateCheckFailed));
-
-            if (!TextUtils.isEmpty(info.apkSha256)) {
-                intent.putExtra(UpdateInstallerActivity.EXTRA_SHA256, info.apkSha256);
-            }
-
-            if (readyApkAuthority != null && readyApkFile != null && readyApkFile.isFile()) {
-                try {
-                    Uri contentUri = FileProvider.getUriForFile(activity, readyApkAuthority, readyApkFile);
-                    intent.setDataAndType(contentUri, "application/vnd.android.package-archive");
-                    intent.setClipData(ClipData.newRawUri("televip_update", contentUri));
-                    intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-                } catch (Throwable t) {
-                    Logger.e(t);
-                }
-            }
-
-            launchedInstallTag = info.tag;
-            activity.startActivity(intent);
-        } catch (Throwable t) {
-            Logger.e(t);
-            Toast.makeText(activity, Translator.get(Keys.UpdateCheckFailed), Toast.LENGTH_SHORT).show();
-        }
+        // TelecomVIP: update check disabled
     }
 
+    @SuppressWarnings("unused")
     private static boolean isAutoCheckEnabled() {
         return !ConfigPreferences.contains(Keys.AutoUpdateCheck)
                 || ConfigPreferences.getBoolean(Keys.AutoUpdateCheck);

@@ -117,7 +117,7 @@ public class SettingsHook {
 
                                 Object uItem = null;
                                 try {
-                                    String entryTitle = formatEntryTitle("TeleVip Next", LocaleController.isRTL());
+                                    String entryTitle = formatEntryTitle("TelecomVIP", LocaleController.isRTL());
                                     int iconArg = settingCellClass != null ? TELEVIP_ITEM_ID : android.R.color.transparent;
                                     Method m6 = ReflectHelper.findMethodExactIfExists(SettingsActivity$SettingCell$FactoryClass, ofName,
                                             int.class, int.class, int.class, int.class, CharSequence.class, CharSequence.class);
@@ -563,7 +563,7 @@ public class SettingsHook {
 
                             Object newItem = itemConstructor.newInstance(
                                     8353847,
-                                    formatEntryTitle("TeleVip Next", LocaleController.isRTL()),
+                                    formatEntryTitle("TelecomVIP", LocaleController.isRTL()),
                                     SettingsIconResolver.getIconSettings());
 
                             if (items instanceof ArrayList<?>) {
